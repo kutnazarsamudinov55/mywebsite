@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | @Axzss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-blue: #5d78ff;
+            --accent-orange: #ff8a5c;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+            --sidebar-text: #ffffff;
+            --video-placeholder: #eee;
+            --qr-bg: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f4f7f6;
+            --accent-blue: #7a91ff;
+            --video-placeholder: #333;
+            --qr-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+        }
+
+        .resume-card {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            display: flex;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            cursor: pointer;
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-weight: 900;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 138, 92, 0.4);
+            transition: 0.3s;
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+
+        .header {
+            width: 100%;
+            padding: 50px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .header-name h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--accent-orange);
+            line-height: 1;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 5px solid var(--accent-blue);
+            transform: rotate(-3deg);
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 320px;
+            background: var(--accent-blue);
+            color: var(--sidebar-text);
+            padding: 40px;
+        }
+
+        .main-content {
+            flex: 2.5;
+            min-width: 380px;
+            padding: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-number { font-size: 2rem; font-weight: 900; display: block; color: var(--accent-orange); }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .social-link:hover { background: var(--accent-orange); transform: translateY(-3px); }
+
+        /* QR-CODE СЕКЦИЯ */
+        .qr-container {
+            margin-top: 30px;
+            background: var(--qr-bg);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .qr-container img {
+            width: 140px;
+            height: 140px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+        .qr-container p {
+            color: #333;
+            font-size: 0.7rem;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin: 40px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 3px;
+            background: var(--accent-orange);
+            border-radius: 3px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--video-placeholder);
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            position: relative;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .video-card:hover { border-color: var(--accent-orange); transform: scale(1.02); }
+
+        .video-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column-reverse; text-align: center; padding: 30px; }
+            .video-grid { grid-template-columns: 1fr; }
+            .header-name h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙 DARK MODE</button>
+
+<div class="resume-card">
+    <header class="header">
+        <div class="header-name">
+            <h1>Кутназар<br>Самудинов</h1>
+            <p style="letter-spacing: 5px; font-weight: 900; color: var(--accent-blue);">@AXZSS CREATIVE</p>
+        </div>
+        <img src="profile.jpg" alt="Кутназар" class="profile-img">
+    </header>
+
+    <div class="sidebar">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-number">15+</span>
+                <span>EDITS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">AI</span>
+                <span>SKILLS</span>
+            </div>
+        </div>
+
+        <h3 style="text-transform: uppercase; letter-spacing: 2px;">На связи</h3>
+        <a href="https://t.me/Axzss1" target="_blank" class="social-link">✈️ TG: @Axzss1</a>
+        <a href="https://www.tiktok.com/@axzss_2" target="_blank" class="social-link">🎵 TT: axzss_2</a>
+
+        <div class="qr-container">
+            <img id="qrcode" src="" alt="QR Code">
+            <p>Сканируй, чтобы открыть этот сайт</p>
+        </div>
+
+        <div style="margin-top: 40px; opacity: 0.8;">
+            <p>📍 Токмок, Кыргызстан</p>
+            <p>🏫 Лицей им. Жусупа Баласагына</p>
+            <p>🏀 Basketball Player</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="section-title">Инструменты</div>
+        <div>
+            <span class="skill-badge">CapCut AI</span>
+            <span class="skill-badge">Viggle.ai</span>
+            <span class="skill-badge">Adobe Photoshop</span>
+            <span class="skill-badge">Montage</span>
+            <span class="skill-badge">Color Grading</span>
+        </div>
+
+        <div class="section-title">Видео Портфолио</div>
+        <div class="video-grid">
+            <div class="video-card">
+                <video controls poster="preview1.jpg">
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <video controls poster="preview2.jpg">
+                    <source src="video1.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <div class="section-title">Обо мне</div>
+        <p style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;">
+            Я создаю контент будущего, совмещая классический видеомонтаж с возможностями искусственного интеллекта. 
+            Каждый из моих <strong>15+ эдитов</strong> — это поиск уникального стиля и динамики. 
+            В свободное время я на баскетбольной площадке, что учит меня быстро принимать решения и работать в команде.
+        </p>
+    </div>
+</div>
+
+<script>
+    // Генерация QR-кода на текущий адрес страницы
+    window.onload = function() {
+        const qrImg = document.getElementById('qrcode');
+        const currentUrl = window.location.href;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentUrl)}`;
+    };
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const btn = document.querySelector('.theme-toggle');
+        btn.innerText = document.body.classList.contains('dark-mode') ? '☀️ LIGHT MODE' : '🌙 DARK MODE';
+    }
+</script>
+
+</body>
+</html>
